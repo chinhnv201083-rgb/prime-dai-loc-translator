@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prime-dai-loc-translator-v1';
+const CACHE_NAME = 'prime-dai-loc-translator-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon.svg'];
 
 self.addEventListener('install', (event) => {
