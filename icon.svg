@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#003B75"/>
-      <stop offset="100%" stop-color="#0066CC"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
-  <text x="256" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="112" letter-spacing="-2">PRIME</text>
-  <rect x="86" y="286" width="340" height="14" rx="7" fill="#F58220"/>
-  <text x="256" y="362" text-anchor="middle" fill="#FFE0B2" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="52" letter-spacing="4">ĐẠI LỘC</text>
-  <text x="256" y="424" text-anchor="middle" fill="#BFDBFE" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="34">VI • EN • 中文</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Prime Dịch Icon">
+  <rect width="512" height="512" rx="108" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#7A0C10" stroke-opacity="0.14" stroke-width="6"/>
+  <g transform="translate(116, 48) scale(1.128)" fill="#7A0C10" fill-rule="evenodd">
+    <path d="M 113.61 152.518 L 94.989 133.934 L 94.989 114.669 L 114.68 95.014 L 133.808 95.014 L 153.247 114.465 L 153.247 134.157 L 134.127 153.291 L 114.346 153.291 Z M 94.989 67.993 L 94.989 28.817 L 96.824 28.296 C 105.671 25.773, 114.844 24.505, 124.107 24.505 C 133.383 24.505, 142.579 25.773, 151.389 28.296 L 153.247 28.817 L 153.247 70.52 L 94.989 70.52 Z M 11.032 73.092 L 38.567 73.092 C 45.651 61.265, 55.248 50.85, 66.48 42.863 L 70.487 40.019 L 70.487 208.29 L 66.48 205.45 C 40.172 186.754, 24.465 156.358, 24.465 124.151 C 24.465 113.406, 26.271 102.879, 29.593 92.814 L 4.014 92.814 C 1.391 103.021, 0.0 113.551, 0.0 124.151 C 0.0 152.737, 9.946 180.629, 28.003 202.714 C 45.182 223.674, 68.844 238.511, 94.989 244.812 L 94.989 177.763 L 208.249 177.763 L 205.416 181.785 C 186.714 208.097, 156.332 223.785, 124.107 223.785 C 120.91 223.785, 117.713 223.585, 114.495 223.276 L 114.495 247.882 C 117.713 248.138, 120.924 248.283, 124.107 248.283 C 192.556 248.283, 248.273 192.59, 248.273 124.151 C 248.273 115.394, 247.35 106.641, 245.492 98.107 C 243.463 88.566, 240.281 79.322, 236.043 70.52 L 195.649 70.52 L 195.649 95.014 L 219.437 95.014 L 219.972 96.877 C 222.499 105.708, 223.771 114.881, 223.771 124.151 C 223.771 133.409, 222.499 142.579, 219.972 151.429 L 219.437 153.291 L 177.748 153.291 L 177.748 40.012 L 181.77 42.863 C 185.123 45.264, 188.386 47.929, 191.501 50.765 L 224.194 50.765 C 200.793 18.904, 163.803 0.0, 124.107 0.0 C 75.073 0.0, 31.11 28.59, 11.032 73.092"/>
+  </g>
+  <text x="256" y="446" text-anchor="middle" fill="#7A0C10" font-family="'Arial Black', 'Inter', Arial, sans-serif" font-weight="900" font-size="96" letter-spacing="4">PRIME</text>
 </svg>
