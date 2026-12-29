@@ -81,9 +81,9 @@
     <header class="bg-gradient-to-r from-prime-dark via-prime-blue to-[#0066CC] text-white shadow-md sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-inner shrink-0">
-                    <div class="text-prime-blue font-extrabold text-lg tracking-tighter leading-none text-center">
-                        PRIME<br><span class="text-[9px] text-prime-accent font-bold tracking-widest">ĐẠI LỘC</span>
+                <div class="w-11 h-10 rounded-xl bg-white flex items-center justify-center shadow-inner shrink-0 px-1">
+                    <div class="text-prime-blue font-extrabold text-[11px] tracking-tight leading-none text-center">
+                        PRIME<br><span class="text-[8px] text-prime-accent font-bold tracking-normal">ĐẠI LỘC</span>
                     </div>
                 </div>
                 <div>
@@ -113,10 +113,10 @@
                     </button>
                 </nav>
 
-                <!-- Nút cài đặt App lên màn hình chính (hiện khi mở bằng link HTTPS) -->
-                <button id="btn-install-pwa" onclick="installPWA()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-prime-accent hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95" title="Cài đặt thành ứng dụng trên điện thoại/máy tính">
-                    <i data-lucide="smartphone" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Cài App</span>
+                <!-- Nút cài đặt App lên màn hình chính (luôn hiện khi chưa cài thành App) -->
+                <button id="btn-install-pwa" onclick="installPWA()" class="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-prime-accent hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95 whitespace-nowrap" title="Cài đặt thành ứng dụng trên điện thoại/máy tính">
+                    <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                    <span>Cài App</span>
                 </button>
                 <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-medium transition-all active:scale-95" title="Cấu hình Gemini API Key">
                     <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -256,9 +256,9 @@
 
                     <div class="p-3 bg-prime-light/30 border-t border-prime-blue/10 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5">
-                            <button id="btn-speak-target" onclick="speakText('target')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-prime-accent hover:bg-orange-600 text-white font-bold text-sm shadow-sm transition-all active:scale-95">
-                                <i data-lucide="volume-2" class="w-5 h-5"></i>
-                                <span id="btn-speak-target-label">Đọc to cho chuyên gia</span>
+                            <button id="btn-speak-target" onclick="speakText('target')" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-prime-accent hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow-sm transition-all active:scale-95 whitespace-nowrap">
+                                <i data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
+                                <span id="btn-speak-target-label">Đọc to</span>
                             </button>
                             <button id="btn-stop-speech" onclick="stopAllSpeech()" class="hidden p-2.5 rounded-xl bg-red-100 hover:bg-red-200 text-red-600 transition-colors" title="Dừng đọc">
                                 <i data-lucide="square" class="w-4 h-4 fill-current"></i>
@@ -551,6 +551,25 @@
         </div>
     </div>
 
+    <!-- MODAL HƯỚNG DẪN CÀI ĐẶT APP TRÊN ĐIỆN THOẠI -->
+    <div id="install-guide-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-prime-accent"></i>
+                    Cài Prime Dịch ra màn hình chính
+                </h3>
+                <button onclick="closeInstallGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="install-guide-body" class="space-y-2.5 text-sm text-slate-600 leading-relaxed"></div>
+            <div class="flex items-center justify-end pt-1">
+                <button onclick="closeInstallGuideModal()" class="px-5 py-2 rounded-xl bg-prime-blue hover:bg-prime-dark text-white font-semibold text-sm">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
     <!-- JAVASCRIPT XỬ LÝ LOGIC TOÀN DIỆN -->
     <script>
         // ==========================================
@@ -761,10 +780,10 @@
             if (!labelEl) return;
 
             const labels = {
-                'vi': 'Đọc to (Tiếng Việt)',
-                'en': 'Đọc to (Tiếng Anh)',
-                'zh-CN': 'Đọc to (Tiếng Trung)',
-                'zh-TW': 'Đọc to (Trung Phồn thể)'
+                'vi': 'Đọc (Việt)',
+                'en': 'Đọc (Anh)',
+                'zh-CN': 'Đọc (Trung)',
+                'zh-TW': 'Đọc (Trung Phồn)'
             };
             labelEl.textContent = labels[targetLang] || 'Đọc to bản dịch';
         }
@@ -1843,31 +1862,92 @@ Trả về kết quả dưới dạng JSON hợp lệ với đúng 3 trường s
         // ==========================================
         let deferredInstallPrompt = null;
 
+        function isRunningAsApp() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function hideInstallButtonIfStandalone() {
+            if (isRunningAsApp()) {
+                const btn = document.getElementById('btn-install-pwa');
+                if (btn) btn.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', hideInstallButtonIfStandalone);
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
             const btn = document.getElementById('btn-install-pwa');
-            if (btn) {
+            if (btn && !isRunningAsApp()) {
                 btn.classList.remove('hidden');
                 btn.classList.add('flex');
             }
         });
 
-        async function installPWA() {
-            if (!deferredInstallPrompt) {
-                showToast('Trên iPhone (Safari): bấm nút Chia sẻ → "Thêm vào Màn hình chính".', 'info');
-                return;
-            }
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice.outcome === 'accepted') {
-                showToast('Đang cài đặt ứng dụng Prime Dịch lên màn hình chính!', 'success');
-            }
+        window.addEventListener('appinstalled', () => {
             deferredInstallPrompt = null;
             const btn = document.getElementById('btn-install-pwa');
-            if (btn) {
-                btn.classList.add('hidden');
-                btn.classList.remove('flex');
+            if (btn) btn.classList.add('hidden');
+            showToast('Đã cài đặt Prime Dịch thành công lên màn hình chính!', 'success');
+        });
+
+        function openInstallGuideModal(htmlContent) {
+            document.getElementById('install-guide-body').innerHTML = htmlContent;
+            const modal = document.getElementById('install-guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallGuideModal() {
+            const modal = document.getElementById('install-guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function installPWA() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice.outcome === 'accepted') {
+                    showToast('Đang cài đặt ứng dụng Prime Dịch lên màn hình chính!', 'success');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+
+            const ua = navigator.userAgent || '';
+            const isInApp = /Zalo|FBAN|FBAV|Messenger|Instagram|Line/i.test(ua);
+            const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+            if (isInApp) {
+                openInstallGuideModal(`
+                    <p class="font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        Bạn đang mở link bên trong Zalo / ứng dụng nhắn tin nên chưa thể cài trực tiếp tại đây.
+                    </p>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li>Bấm biểu tượng <strong>⋮</strong> (3 chấm) ở góc trên bên phải màn hình.</li>
+                        <li>Chọn <strong>Mở bằng trình duyệt</strong> (hoặc <strong>Mở bằng Chrome / Safari</strong>).</li>
+                        <li>Sau khi mở trong Chrome/Safari, bấm lại nút cam <strong>Cài App</strong> để cài ra màn hình chính!</li>
+                    </ol>
+                `);
+            } else if (isIOS) {
+                openInstallGuideModal(`
+                    <p>Để cài <strong>Prime Dịch</strong> lên màn hình chính iPhone:</p>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li>Bấm nút <strong>Chia sẻ</strong> (hình ô vuông có mũi tên hướng lên) ở thanh dưới cùng Safari.</li>
+                        <li>Kéo xuống chọn <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong>.</li>
+                        <li>Bấm <strong>Thêm (Add)</strong> ở góc trên bên phải là xong!</li>
+                    </ol>
+                `);
+            } else {
+                openInstallGuideModal(`
+                    <p>Để cài <strong>Prime Dịch</strong> thành ứng dụng trên điện thoại/máy tính:</p>
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li>Nếu bạn đang mở từ Zalo/Messenger, hãy bấm <strong>⋮</strong> ở góc trên phải → <strong>Mở bằng Chrome</strong>.</li>
+                        <li>Trong <strong>Chrome</strong>, bấm menu <strong>⋮</strong> góc trên phải → chọn <strong>Thêm vào màn hình chính</strong> hoặc <strong>Cài đặt ứng dụng</strong>.</li>
+                    </ol>
+                `);
             }
         }
 
