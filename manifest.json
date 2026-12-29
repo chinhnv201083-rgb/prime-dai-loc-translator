@@ -4,7 +4,7 @@
   "description": "Trợ lý dịch thuật 3 ngôn ngữ Việt - Anh - Trung và từ điển chuyên ngành gạch men Prime Đại Lộc",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#003B75",
+  "background_color": "#FFFFFF",
   "theme_color": "#0054A6",
   "orientation": "portrait-primary",
   "icons": [
